@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
     paths:
+      - .github/workflows/build-and-package.yml
       - MicaDemo/**
       - MicaForUWP/**
   pull_request:
@@ -13,7 +14,7 @@ on:
 jobs:
   build-and-package:
     name: build-and-package
-    runs-on: windows-2022
+    runs-on: windows-latest
 
     env:
       Solution_Name: MicaForUWP.sln
@@ -35,9 +36,14 @@ jobs:
         env:
           Certificate: ${{ secrets.Base64_Encoded_Pfx }}
 
+      # Install the Windows 10 SDK:
+      - uses: GuillaumeFalourd/setup-windows10-sdk-action@v2
+        with:
+          sdk-version: 22621
+
       # Add  MSBuild to the PATH: https://github.com/microsoft/setup-msbuild
       - name: Setup MSBuild.exe
-        uses: microsoft/setup-msbuild@v2
+        uses: microsoft/setup-msbuild@v3
         with:
           msbuild-architecture: x64
 
@@ -78,7 +84,7 @@ jobs:
 
       # Upload the MSIX package: https://github.com/marketplace/actions/upload-a-build-artifact
       - name: Upload build artifacts
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: MSIX Package
           path: MicaDemo/AppxPackages/**

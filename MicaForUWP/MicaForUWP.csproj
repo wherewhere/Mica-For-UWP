@@ -2,6 +2,7 @@
  
   <PropertyGroup>
     <AddCSWinRT Condition="'$(AddCSWinRT)' == ''">true</AddCSWinRT>
+    <AppendTargetFrameworkToOutputPath>true</AppendTargetFrameworkToOutputPath>
     <FullTargets Condition="'$(FullTargets)' == ''">true</FullTargets>
     <NoWarn>$(NoWarn);NU1902;NU1903;WIN2D0001</NoWarn>
     <SuppressTfmSupportBuildWarnings>false</SuppressTfmSupportBuildWarnings>
