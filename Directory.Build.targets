@@ -6,4 +6,8 @@
     </PackageReference>
   </ItemGroup>
 
+  <ItemGroup Condition="'$(TargetFramework)' == 'native' or $([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'uap'))">
+    <PackageReference Include="Microsoft.NETCore.UniversalWindowsPlatform" Version="6.2.14" PrivateAssets="all" />
+  </ItemGroup>
+
 </Project>

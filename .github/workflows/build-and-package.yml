@@ -54,7 +54,7 @@ jobs:
       - name: Create the app package
         run: msbuild $env:Solution_Name /m `
           /p:IsUseNetCore463=true `
-          /p:IsUpdateCIManifest=True `
+          /p:IsUpdateCIManifest=true `
           /p:CIBuildID=$env:Build_ID `
           /p:LangVersion=latest `
           /p:AppxBundlePlatforms=$env:Appx_Bundle_Platforms `

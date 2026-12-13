@@ -1,4 +1,4 @@
-﻿<Project Sdk="MSBuild.Sdk.Extras">
+﻿<Project Sdk="Microsoft.NET.Sdk">
  
   <PropertyGroup>
     <AddCSWinRT Condition="'$(AddCSWinRT)' == ''">true</AddCSWinRT>
@@ -23,7 +23,6 @@
   </PropertyGroup>
 
   <PropertyGroup>
-    <ExtrasUwpMetaPackageVersion>6.2.14</ExtrasUwpMetaPackageVersion>
     <LangVersion>7.3</LangVersion>
     <TargetFrameworks>uap10.0</TargetFrameworks>
     <TargetFrameworks Condition="'$(FullTargets)' == 'true'">$(TargetFrameworks);native;netcoreapp3.1;uap10.0.15138.0</TargetFrameworks>
@@ -64,28 +63,14 @@
     <PackageReference Include="Win2D.uwp" Version="1.28.3" />
   </ItemGroup>
 
-  <ItemGroup Condition="'$(TargetFramework)' == 'native'">
-    <PackageReference Include="Microsoft.NETCore.UniversalWindowsPlatform" Version="6.2.14" PrivateAssets="all" IsImplicitlyDefined="true" />
-  </ItemGroup>
-
   <ItemGroup Condition="'$(TargetFramework)' == 'netcoreapp3.1'">
     <PackageReference Include="Microsoft.Windows.SDK.Contracts" Version="10.0.22000.197" IsImplicitlyDefined="true" />
     <PackageReference Include="Win2D.uwp" Version="1.27.1" IsImplicitlyDefined="true" />
   </ItemGroup>
 
-  <PropertyGroup Condition="'$(TargetFramework)' == 'uap10.0'">
-    <TargetPlatformMinVersion>10.0</TargetPlatformMinVersion>
-    <TargetPlatformVersion>10.0.26100.0</TargetPlatformVersion>
-  </PropertyGroup>
-
-  <PropertyGroup Condition="'$(TargetFramework)' == 'uap10.0.15138.0'">
-    <TargetPlatformMinVersion>10.0.15138.0</TargetPlatformMinVersion>
-    <TargetPlatformVersion>10.0.26100.0</TargetPlatformVersion>
-  </PropertyGroup>
-
   <ItemGroup>
     <None Include="..\logo.png" Pack="true" PackagePath="\Icon.png" />
-    <None Include="..\README.md" Pack="True" PackagePath="\README.md" />
+    <None Include="..\README.md" Pack="true" PackagePath="\README.md" />
     <None Remove="MicaForUWP.nuspec" />
     <None Remove="MicaForUWP.targets" />
   </ItemGroup>
